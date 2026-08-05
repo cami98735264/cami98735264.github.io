@@ -1,142 +1,255 @@
-# Portfolio Website
+# Portfolio — Cristián Camilo Rodríguez Montealegre
 
-A modern, responsive portfolio website built with Astro, React, and TypeScript. This project showcases professional work, skills, and experiences with a focus on performance and user experience.
+Personal portfolio site: a statically generated, fully bilingual (Spanish/English)
+single-page site with dedicated detail pages per project. Built with **Astro 6** in
+static output mode, with a small number of **React 19** islands for the parts that
+genuinely need interactivity.
 
-## 🚀 Tech Stack
+**Live:** <https://cami98735264.github.io>
 
-- **Framework**: [Astro](https://astro.build) - A modern static site builder
-- **UI Library**: React 19
-- **Styling**: Styled Components
-- **Animations**: AOS (Animate On Scroll)
-- **Icons**: Iconify/Devicon
-- **Internationalization**: Astro built-in i18n
-- **Deployment**: Node.js
+The guiding constraint of the codebase is *ship almost no JavaScript*. Sections are
+`.astro` components that render to plain HTML at build time; scroll reveals use native CSS
+scroll-driven animations (with an `IntersectionObserver` fallback); only two components
+hydrate in the browser.
 
-## 📁 Project Structure
+---
+
+## Tech stack
+
+| Concern | Choice |
+| --- | --- |
+| Framework | [Astro](https://astro.build) 6 (`output: "static"`) |
+| Interactive islands | React 19 via `@astrojs/react` |
+| Styling | Hand-written CSS + custom-property design tokens (no CSS framework) |
+| Content / i18n | JSON locale files validated at build time with [Zod](https://zod.dev) 4 |
+| Icons | `astro-icon` + Iconify (`devicon`, `simple-icons`) and local SVGs |
+| SEO | `@astrojs/sitemap`, canonical + Open Graph tags in the base layout |
+| Hosting | GitHub Pages, deployed by GitHub Actions |
+
+## Requirements
+
+- **Node.js >= 22.12.0** (enforced by `engines` in `package.json`)
+- npm (the repo ships a `package-lock.json`)
+
+## Getting started
+
+```bash
+npm install
+npm run dev        # dev server at http://localhost:4321
+```
+
+### Scripts
+
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Start the Astro dev server with HMR |
+| `npm run build` | Build the static site into `dist/` |
+| `npm run preview` | Serve the built `dist/` locally, as it will be deployed |
+| `npm run astro` | Run the Astro CLI directly (e.g. `npm run astro -- add ...`) |
+
+There is no test suite and no lint script in this project.
+
+---
+
+## Project structure
+
+The source is organised **by feature**, not by file type. Anything used by more than one
+feature lives under `src/shared/`.
 
 ```text
 frontend/
-├── public/          # Static assets (images, fonts, etc.)
+├── locales/                  # ← all site content lives here
+│   ├── es.json               #   Spanish (default locale)
+│   └── en.json               #   English
+├── public/                   # copied verbatim to the site root
+│   ├── favicon.svg
+│   └── fonts/                # self-hosted Inter (woff2 + ttf)
 ├── src/
-│   ├── assets/      # Project assets (images, fonts, etc.)
-│   ├── components/  # Reusable components
-│   │   ├── sections/    # Main page sections
-│   │   │   ├── AboutMe.astro      # About section
-│   │   │   ├── ContactMe.astro    # Contact section
-│   │   │   ├── Projects.astro     # Projects showcase
-│   │   │   ├── Tecnologies.astro  # Technologies section
-│   │   │   ├── WorkExperience.astro # Work experience section
-│   │   │   └── ProjectPage.astro  # Individual project page
-│   │   ├── Button.astro           # Button component
-│   │   ├── Button.jsx             # React button component
-│   │   ├── Container404.astro     # 404 page container
-│   │   ├── Experience.astro       # Experience component
-│   │   ├── Footer.astro           # Site footer
-│   │   ├── Navbar.astro           # Navigation bar
-│   │   ├── PageSection.astro      # Page section wrapper
-│   │   ├── Project.jsx            # Project component
-│   │   ├── ProjectPageBody.astro  # Project page body
-│   │   ├── ProjectPageHeader.astro # Project page header
-│   │   ├── TechnologyLabel.astro  # Technology label component
-│   │   └── TechnologiesList.astro # Technologies list component
-│   ├── icons/       # Custom icons
-│   ├── layouts/     # Page layouts
-│   ├── pages/       # Astro pages
-│   │   ├── index.astro            # Home page
-│   │   ├── [lang]/                # Language-specific pages
-│   │   └── projects/              # Project pages
-│   ├── utils/       # Utility functions
-│   │   ├── linkElements.ts        # Link handling utilities
-│   │   └── utils.ts               # General utilities
-│   └── i18n.ts      # Internationalization configuration
-├── locales/         # Translation files
-└── .astro/          # Astro build cache
-```
-
-## 🛠️ Development
-
-### Prerequisites
-
-- Node.js (LTS version recommended)
-- npm or bun package manager
-
-### Installation
-
-```bash
-# Install dependencies
-npm install
-# or
-bun install
-```
-
-### Available Scripts
-
-| Command           | Action                                           |
-| :---------------- | :----------------------------------------------- |
-| `npm run dev`     | Start development server at `localhost:4321`     |
-| `npm run build`   | Build production site to `./dist/`               |
-| `npm run preview` | Preview production build locally                 |
-| `npm run astro`   | Run Astro CLI commands                           |
-
-## 🌐 Features
-
-- **Internationalization**: Multi-language support
-- **Responsive Design**: Mobile-first approach
-- **Animations**: Smooth scroll animations
-- **Performance**: Optimized for fast loading
-- **SEO**: Built-in sitemap generation
-
-## 📝 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-```sh
-npm create astro@latest -- --template basics
-```
-
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/basics/devcontainer.json)
-
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-![just-the-basics](https://github.com/withastro/astro/assets/2244813/a0a5533c-a856-4198-8470-2d67b1d7c554)
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src/
+│   ├── pages/                # file-based routes (see "Routing" below)
+│   │   ├── index.astro                 # /            (es)
+│   │   ├── 404.astro                   # /404         (es)
+│   │   ├── projects/[projectid].astro  # /projects/:id
+│   │   └── en/                         # the same three routes, English
 │   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
+│   │   └── BaseLayout.astro  # <html> shell, SEO tags, hreflang, global CSS
+│   ├── features/             # one folder per section of the site
+│   │   ├── hero/             # landing hero + "download CV" button
+│   │   ├── projects/         # cards, detail page, static path generation
+│   │   ├── technologies/     # grouped tech badges
+│   │   ├── experience/       # work history cards
+│   │   ├── education/
+│   │   ├── languages/
+│   │   ├── contact/          # contact form (React island)
+│   │   └── not-found/
+│   ├── shared/
+│   │   ├── i18n/             # locale resolution, Zod schema, loader
+│   │   ├── config/           # site links, SEO defaults, theme token mirror
+│   │   ├── layout/           # Navbar, Footer, LanguageSwitcher
+│   │   ├── ui/               # Button, Section, Rule, Grain
+│   │   ├── motion/           # reveal animation CSS + JS fallback
+│   │   └── lib/              # image tone detection, URL and string helpers
+│   ├── styles/               # reset, tokens, base, fonts, global
+│   ├── assets/               # images and SVG icons imported by components
+│   └── icons/                # SVGs consumed by astro-icon
+└── astro.config.mjs
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+### Path aliases
 
-## 🧞 Commands
+Declared in **both** `astro.config.mjs` (for Vite) and `tsconfig.json` (for the editor and
+type-checker). If you add one, add it in both places or the build and IntelliSense will
+disagree.
 
-All commands are run from the root of the project, from a terminal:
+| Alias | Resolves to |
+| --- | --- |
+| `@layouts/*` | `src/layouts/*` |
+| `@features/*` | `src/features/*` |
+| `@ui/*` | `src/shared/ui/*` |
+| `@layout/*` | `src/shared/layout/*` |
+| `@motion/*` | `src/shared/motion/*` |
+| `@i18n/*` | `src/shared/i18n/*` |
+| `@config/*` | `src/shared/config/*` |
+| `@lib/*` | `src/shared/lib/*` |
+| `@styles/*` | `src/styles/*` |
+| `@assets/*` | `src/assets/*` |
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+---
 
-## 👀 Want to learn more?
+## Content and internationalisation
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+**All user-facing copy lives in `locales/es.json` and `locales/en.json`.** No section text
+is hard-coded in components — components receive a validated `Translations` object and
+read from it.
+
+### The schema is enforced
+
+`src/shared/i18n/schema.ts` defines a Zod schema for the entire locale file.
+`loadTranslations()` parses each file against it and **throws a build error** if a file is
+malformed:
+
+```
+[i18n] en.json failed schema validation: ...
+```
+
+This is deliberate: a missing key or a mistyped URL fails the build rather than rendering
+an empty section. Translations are memoised per locale, so each file is parsed once.
+
+### Adding or editing a project
+
+Append an entry to `sections.projects.list` in **both** locale files, keeping the `id`
+identical across the two — the detail routes are generated from the ids in `es.json`
+(`src/features/projects/static-paths.ts`), so a project present only in `en.json` gets no
+page at all.
+
+```jsonc
+{
+  "id": 17,
+  "title": "Project name",
+  "description": "Shown on the card and at the top of the detail page.",
+  "onlineUrl": "https://example.com",              // optional
+  "githubUrl": {                                   // optional; both keys optional
+    "frontend": "https://github.com/...",
+    "backend":  "https://github.com/..."
+  },
+  "backgroundUrl": "https://.../cover.png",        // required, must be a valid URL
+  "screenshots": ["https://.../1.png"],
+  "projectNotes": ["A bullet point about the work."],
+  "technologies": [
+    { "name": "TypeScript", "backgroundColor": "#3178C6", "textColor": "#FFFFFF" }
+  ]
+}
+```
+
+Every URL field is validated as a URL, and `screenshots`, `projectNotes` and
+`technologies` are required arrays (they may be empty). The same pattern applies to the
+`experience`, `education`, `languages` and `technologies` sections — check the schema for
+the exact shape before adding fields.
+
+### Routing
+
+Astro's built-in i18n is configured with `defaultLocale: "es"` and
+`prefixDefaultLocale: false`, so Spanish is served **unprefixed** and English lives under
+`/en/`:
+
+| Route | Locale |
+| --- | --- |
+| `/` | Spanish |
+| `/projects/:id/` | Spanish |
+| `/en/` | English |
+| `/en/projects/:id/` | English |
+| `/404`, `/en/404` | Per-locale not-found page |
+
+`src/shared/i18n/locales.ts` holds the helpers — `localeUrl()` builds a link in a given
+locale, `switchUrl()` maps the current path to its counterpart (used by the language
+switcher), and `getAllLocaleUrls()` emits the `hreflang` alternates in `BaseLayout.astro`.
+
+Because the site may be deployed under a sub-path, **do not hard-code internal links**.
+Use `withBase()` from `@lib/urls` or the locale helpers, which respect
+`import.meta.env.BASE_URL`.
+
+---
+
+## Styling and design system
+
+CSS is loaded in a fixed cascade order from `src/styles/` — `reset.css`, `tokens.css`,
+`base.css`, `fonts.css` — aggregated by `global.css`, which `BaseLayout.astro` imports
+once for every page.
+
+- **`tokens.css` is the single source of truth** for colour, spacing, type scale, radii
+  and motion durations, all as CSS custom properties.
+- `src/shared/config/theme.ts` is a **typed mirror** of those tokens that returns
+  `var(--…)` references, so React islands can use tokens without duplicating values. It is
+  synced by hand — update it when you add a token.
+- Feature-local styles live next to their component (`ProjectCard.css`) or in a scoped
+  `<style>` block inside the `.astro` file.
+
+### Motion
+
+`.reveal` elements animate in using native CSS `animation-timeline: view()`.
+`src/shared/motion/reveal.ts` only installs an `IntersectionObserver` when the browser
+lacks that support, and immediately reveals everything when
+`prefers-reduced-motion: reduce` is set — so the animation costs nothing on modern
+browsers and is fully skippable.
+
+## React islands
+
+Only two components ship JavaScript to the browser:
+
+- **`features/projects/ProjectCard.tsx`** (`client:visible`) — truncates the description to
+  three lines with an expand/collapse toggle
+  ([`@re-dev/react-truncate`](https://truncate.js.org)), and samples the cover image on a
+  canvas via `@lib/image-tone` to decide whether the artwork needs a light or dark backdrop
+  behind it. Tone detection degrades silently to the default backdrop when the image is
+  CORS-tainted or fails to load.
+- **`features/contact/ContactForm.tsx`** — composes the message and hands it off to Gmail's
+  compose URL. **There is no backend and no form service**; nothing is submitted to a
+  server from this site.
+
+Everything else is static HTML. Prefer `.astro` for new sections, and reach for React only
+when a component needs client state.
+
+---
+
+## Deployment
+
+Deployment is automatic. `.github/workflows/deploy.yml` **at the repository root** (this
+project is one folder inside a multi-project repo) builds and publishes to GitHub Pages on
+every push to `main`, and can also be triggered manually via *workflow_dispatch*:
+
+1. `actions/setup-node` with Node 22 and an npm cache keyed on `frontend/package-lock.json`
+2. `npm ci && npm run build`, with `frontend/` as the working directory
+3. `frontend/dist` uploaded as the Pages artifact and deployed by `actions/deploy-pages`
+
+`site` in `astro.config.mjs` is set to `https://cami98735264.github.io` and feeds the
+sitemap and canonical URLs — change it there if the domain changes.
+
+## Notes and gotchas
+
+- `build.format` is `"directory"` and `trailingSlash` is `"ignore"`, so pages are emitted
+  as `projects/3/index.html`.
+- The site is **dark-only** (`color-scheme: dark`); there is no theme toggle.
+- Contact details, social links and the author name live in `src/shared/config/site.ts`,
+  not in the locale files.
+- Project cover images and screenshots are **remote URLs** referenced from the locale
+  files, not local assets — a dead link shows as a broken image and blocks the card's
+  image-tone detection.
