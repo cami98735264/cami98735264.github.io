@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { ShowMore } from "@re-dev/react-truncate";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent } from "react";
+import { ShowMore, type ShowMoreRef } from "@re-dev/react-truncate";
 import { detectBackdropTone } from "@lib/image-tone";
 import "./ProjectCard.css";
 
@@ -25,6 +25,7 @@ export default function ProjectCard({
   showLessText,
 }: Props) {
   const cardRef = useRef<HTMLElement>(null);
+  const showMoreRef = useRef<ShowMoreRef>(null);
   const [expanded, setExpanded] = useState(false);
   const [mediaTone, setMediaTone] = useState<"light" | "dark" | null>(null);
   const num = String(index + 1).padStart(2, "0");
@@ -39,6 +40,17 @@ export default function ProjectCard({
       cancelled = true;
     };
   }, [image]);
+
+  const toggleLines = (event: MouseEvent<HTMLSpanElement>) => {
+    showMoreRef.current?.toggleLines(event);
+  };
+
+  const toggleLinesOnKey = (event: KeyboardEvent<HTMLSpanElement>) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    showMoreRef.current?.toggleLines(
+      event as unknown as MouseEvent<HTMLSpanElement>,
+    );
+  };
 
   const mediaStyle: CSSProperties | undefined =
     mediaTone === "light"
@@ -74,19 +86,37 @@ export default function ProjectCard({
 
         <div className={`project-card__desc${expanded ? " is-expanded" : ""}`}>
           <ShowMore
+            ref={showMoreRef}
             lines={3}
             more={
-              <span className="project-card__toggle">
-                {showMoreText}
+              <span>
+                {"... "}
+                <span
+                  role="button"
+                  tabIndex={0}
+                  className="project-card__toggle-anchor project-card__toggle"
+                  onClick={toggleLines}
+                  onKeyDown={toggleLinesOnKey}
+                >
+                  {showMoreText}
+                </span>
               </span>
             }
             less={
-              <span className="project-card__toggle">
-                {showLessText}
+              <span>
+                {" "}
+                <span
+                  role="button"
+                  tabIndex={0}
+                  className="project-card__toggle-anchor project-card__toggle"
+                  onClick={toggleLines}
+                  onKeyDown={toggleLinesOnKey}
+                >
+                  {showLessText}
+                </span>
               </span>
             }
-            anchorClass="project-card__toggle-anchor"
-            onChange={(isExpanded: boolean) => setExpanded(isExpanded)}
+            onToggle={(isExpanded: boolean) => setExpanded(isExpanded)}
           >
             {description}
           </ShowMore>

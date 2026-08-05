@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # Astro i18n files
 astro_tmp_pages_*
+
+# playwright mcp session artifacts
+.playwright-mcp/
