@@ -943,6 +943,16 @@
       "list": [
         {
           "institution": "Universidad del Espinal (UniEspinal)",
+          "area": "Ingeniería de Sistemas",
+          "studyType": "Ingeniería (en curso)",
+          "startDate": "Julio 2026",
+          "endDate": "Presente",
+          "courses": [
+            "Últimos tres semestres del ciclo profesional — continuación por ciclos propedéuticos del Tecnólogo"
+          ]
+        },
+        {
+          "institution": "Universidad del Espinal (UniEspinal)",
           "area": "Gestión Informática",
           "studyType": "Tecnólogo",
           "startDate": "Enero 2025",

@@ -947,6 +947,16 @@
       "list": [
         {
           "institution": "Universidad del Espinal (UniEspinal)",
+          "area": "Systems Engineering",
+          "studyType": "B.Eng. (in progress)",
+          "startDate": "July 2026",
+          "endDate": "Present",
+          "courses": [
+            "Final three semesters of the professional cycle — propaedeutic continuation of the Technologist degree"
+          ]
+        },
+        {
+          "institution": "Universidad del Espinal (UniEspinal)",
           "area": "IT Management",
           "studyType": "Technologist",
           "startDate": "January 2025",
