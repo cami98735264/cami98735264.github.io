@@ -155,7 +155,7 @@ export const translationsSchema = z.object({
     }),
     education: z.object({
       containerId: z.string().default("Education"),
-      eyebrow: z.string().default("05 / Formation"),
+      eyebrow: z.string().default("04 / Formation"),
       title: z.string().default("Education"),
       description: z
         .string()
@@ -165,7 +165,7 @@ export const translationsSchema = z.object({
     }),
     languages: z.object({
       containerId: z.string().default("Languages"),
-      eyebrow: z.string().default("06 / Tongues"),
+      eyebrow: z.string().default("05 / Tongues"),
       title: z.string().default("Languages"),
       description: z
         .string()

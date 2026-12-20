@@ -28,7 +28,7 @@
   "sections": {
     "aboutMe": {
       "containerId": "Sobre mí",
-      "eyebrow": "01 / Introducción",
+      "eyebrow": "00 / Introducción",
       "title": "Sobre mí",
       "whatsappText": "Hola! Me gustaría saber más sobre tus servicios! 🚀",
       "emailTextBody": "Hola! Me gustaría saber más sobre tus servicios! 🚀",
@@ -42,7 +42,7 @@
     },
     "contactMe": {
       "containerId": "Contáctame",
-      "eyebrow": "07 / Contacto",
+      "eyebrow": "06 / Contacto",
       "title": "Contáctame",
       "description": "Si deseas contactarme para colaborar en un proyecto o simplemente saludar, no dudes en enviarme un mensaje a través de mi correo electrónico o mis redes sociales.",
       "form": {
@@ -57,7 +57,7 @@
       }
     },
     "projects": {
-      "eyebrow": "02 / Trabajos destacados",
+      "eyebrow": "01 / Trabajos destacados",
       "viewProject": "Ver proyecto",
       "viewGithub": "Ver en GitHub",
       "viewOnline": "Ver en línea",
@@ -621,7 +621,7 @@
     },
     "technologies": {
       "containerId": "Tecnologías",
-      "eyebrow": "03 / Stack",
+      "eyebrow": "02 / Stack",
       "count": {
         "description": "tecnologías hasta la fecha"
       },
@@ -641,7 +641,7 @@
       "description": "Lenguajes, frameworks y herramientas que he usado en proyectos en producción y personales, agrupados por área."
     },
     "experience": {
-      "eyebrow": "04 / Trayectoria",
+      "eyebrow": "03 / Trayectoria",
       "experienceList": [
         {
           "company": "Swapps",
@@ -747,7 +747,7 @@
     },
     "education": {
       "containerId": "Educación",
-      "eyebrow": "05 / Formación",
+      "eyebrow": "04 / Formación",
       "title": "Educación",
       "description": "Formación académica que respalda el camino autodidacta que empecé años antes.",
       "coursesLabel": "Asignaturas",
@@ -792,7 +792,7 @@
     },
     "languages": {
       "containerId": "Idiomas",
-      "eyebrow": "06 / Idiomas",
+      "eyebrow": "05 / Idiomas",
       "title": "Idiomas",
       "description": "Idiomas en los que trabajo, entrego y me comunico día a día.",
       "list": [
