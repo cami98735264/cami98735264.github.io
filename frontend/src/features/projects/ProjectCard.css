@@ -31,6 +31,13 @@
   filter: grayscale(0.15);
 }
 
+/* GitHub's generated preview images (1200x600) carry text on the left edge; cropping
+   them to 16/10 cut the repo name. Show them whole on a white band instead. */
+.project-card__image[src*="opengraph.githubassets.com"] {
+  object-fit: contain;
+  background: #ffffff;
+}
+
 .project-card__media:hover .project-card__image,
 .project-card__media:focus-visible .project-card__image {
   transform: scale(1.03);
