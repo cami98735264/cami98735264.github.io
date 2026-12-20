@@ -12,14 +12,13 @@ interface Props {
   canonical?: string;
 }
 
+const locale = currentLocale(Astro.currentLocale);
 const {
   title = defaultSEO.title,
-  description = defaultSEO.description,
+  description = locale === "en" ? defaultSEO.descriptionEn : defaultSEO.description,
   image = defaultSEO.image,
   canonical,
 } = Astro.props;
-
-const locale = currentLocale(Astro.currentLocale);
 const localeUrls = getAllLocaleUrls(Astro.url.pathname);
 const siteUrl = Astro.site?.toString().replace(/\/$/, "") ?? "";
 const canonicalUrl = canonical ?? `${siteUrl}${Astro.url.pathname}`;

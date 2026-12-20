@@ -5,7 +5,7 @@
     "experience": "Experiencia",
     "education": "Educación",
     "languages": "Idiomas",
-    "contact": "Contactame"
+    "contact": "Contáctame"
   },
   "navbar": {
     "projects": "Proyectos",
@@ -34,7 +34,7 @@
       "emailTextBody": "Hola! Me gustaría saber más sobre tus servicios! 🚀",
       "emailTextSubject": "Hola Cristián! 🚀",
       "descriptionTitle": "Soy Cristián, Desarrollador Full Stack",
-      "description": "Desarrollador Full Stack con 2 años entregando plataformas en producción de extremo a extremo en TypeScript/React/Next.js + Node.js, además de servicios en Python/Django y herramientas administrativas en Laravel. Especializado en integraciones de terceros, flujos multi-LLM y sistemas de testing en CI, con foco en confiabilidad en producción, observabilidad y arquitectura escalable.",
+      "description": "Desarrollador Full Stack con más de 2 años entregando plataformas en producción de extremo a extremo en TypeScript/React/Next.js y React Native, con backend en Node.js/Express, Python/Django y Laravel. Especializado en herramientas de IA (sistemas multi-agente, servidores MCP, flujos multi-LLM) e integraciones de terceros, respaldado por testing en CI y trabajo de confiabilidad en producción sobre Cloudflare Workers.",
       "locationLabel": "Colombia · Remoto · GMT-5",
       "contactMe": "Contáctame",
       "downloadCV": "Descargar CV",
@@ -42,7 +42,7 @@
     },
     "contactMe": {
       "containerId": "Contáctame",
-      "eyebrow": "05 / Contacto",
+      "eyebrow": "07 / Contacto",
       "title": "Contáctame",
       "description": "Si deseas contactarme para colaborar en un proyecto o simplemente saludar, no dudes en enviarme un mensaje a través de mi correo electrónico o mis redes sociales.",
       "form": {
@@ -614,10 +614,10 @@
       ],
       "containerId": "Proyectos",
       "count": {
-        "description": "hasta la fecha"
+        "description": "proyectos hasta la fecha"
       },
-      "title": "Lista de proyectos",
-      "description": "En esta sección, se recopilarán cada uno de mis proyectos que me han definido un aprendizaje crucial en el proceso y creación de cada uno de ellos.",
+      "title": "Proyectos",
+      "description": "Lo que he construido, empezando por lo más reciente: una app de finanzas personales y servidores MCP para agentes de IA, hasta las plataformas con las que aprendí el oficio. Cada uno enlaza a su código, sitio en vivo o documentación cuando son públicos.",
       "viewDocs": "Ver la documentación",
       "projectLabel": "Proyecto"
     },
@@ -625,7 +625,7 @@
       "containerId": "Tecnologías",
       "eyebrow": "03 / Stack",
       "count": {
-        "description": "hasta la fecha"
+        "description": "tecnologías hasta la fecha"
       },
       "categories": {
         "frontend": "Desarrollo Frontend",
@@ -639,8 +639,8 @@
         "observability": "Observabilidad",
         "architecture": "Arquitectura y proceso"
       },
-      "title": "Lista de tecnologías",
-      "description": "En esta sección, se recopilarán las tecnologías que he utillizado en mi trayectoría y de las cuales tengo un grado de proficiencia para cada una de ellas."
+      "title": "Tecnologías",
+      "description": "Lenguajes, frameworks y herramientas que he usado en proyectos en producción y personales, agrupados por área."
     },
     "experience": {
       "eyebrow": "04 / Trayectoria",
@@ -655,10 +655,11 @@
           "description": "Entrega de plataformas greenfield y trabajo de confiabilidad para productos de clientes — abarcando React/Next.js + Node.js, Python/Django, herramientas administrativas en Laravel, flujos impulsados por IA e infraestructura de testing en CI.",
           "tasksList": [
             "Entregué 4+ plataformas greenfield para clientes de extremo a extremo en TypeScript / React / Next.js y Node.js.",
+            "Extendí el dashboard interno de transparencia a una app móvil multiplataforma en React Native, compartiendo la lógica de dominio en TypeScript entre web y móvil.",
             "Reimplementé el landing de donaciones de un cliente del sector sin ánimo de lucro y resolví regresiones críticas de pagos en producción.",
             "Optimicé la confiabilidad del chat sobre Cloudflare Workers — reduciendo el lookup de >10s a ~0.5ms usando Cloudflare KV.",
             "Construí un pipeline de CI/CD con Cypress + Percy, entornos de preview con Argo CD y checks automatizados en GitHub Actions.",
-            "Desarrollé flujos en n8n impulsados por IA, integrando Front para clasificación y enrutamiento automático de tickets.",
+            "Construí un gateway interno de IA sobre OpenAI, Gemini y Claude, y un pipeline de soporte con IA sobre Front + n8n que clasifica tickets, pide aclaraciones al usuario y los enruta.",
             "Construí sistemas multi-agente en Agno, incluyendo un agente PM y un agente Prompt Builder.",
             "Creé herramientas administrativas en Laravel y manejé migraciones de sitios manteniendo el SEO."
           ],
@@ -666,6 +667,7 @@
             { "name": "TypeScript", "backgroundColor": "#3178C6", "textColor": "#FFFFFF" },
             { "name": "React", "backgroundColor": "#61DAFB", "textColor": "#000000" },
             { "name": "Next.js", "backgroundColor": "#000000", "textColor": "#FFFFFF" },
+            { "name": "React Native", "backgroundColor": "#61DAFB", "textColor": "#000000" },
             { "name": "Node.js", "backgroundColor": "#68A063", "textColor": "#FFFFFF" },
             { "name": "Django", "backgroundColor": "#0C4B33", "textColor": "#FFFFFF" },
             { "name": "Laravel", "backgroundColor": "#FF2D20", "textColor": "#FFFFFF" },
@@ -742,7 +744,7 @@
       ],
       "containerId": "Experiencia",
       "title": "Experiencia laboral",
-      "description": "Más de 2 años entregando plataformas en producción de extremo a extremo en TypeScript/React/Next.js, Node.js, Python/Django y Laravel — con foco en integraciones de terceros, flujos multi-LLM y testing en CI.",
+      "description": "Más de 2 años entregando plataformas en producción de extremo a extremo en TypeScript/React/Next.js, React Native, Node.js/Express, Python/Django y Laravel — con foco en integraciones de terceros, herramientas de IA y testing en CI.",
       "currentLabel": "Actual"
     },
     "education": {

@@ -5,7 +5,7 @@
     "experience": "Experience",
     "education": "Education",
     "languages": "Languages",
-    "contact": "Contact-me"
+    "contact": "Contact"
   },
   "navbar": {
     "projects": "Projects",
@@ -33,7 +33,7 @@
       "whatsappText": "Hi! I'd like to talk about your services! 🚀",
       "emailTextBody": "Hi! I'd like to talk about your services or set up a meeting! 🚀",
       "emailTextSubject": "Hey Cristián! 🚀",
-      "description": "Full Stack Developer with 2 years shipping production TypeScript/React/Next.js + Node.js platforms end-to-end, with Python/Django services and Laravel admin tooling. I specialize in third-party integrations, multi-LLM workflows, and CI-driven testing systems, with a strong focus on production reliability, observability, and scalable architecture.",
+      "description": "Full Stack Developer with 2+ years shipping production TypeScript/React/Next.js and React Native platforms end-to-end, with backend work in Node.js/Express, Python/Django and Laravel. I specialize in AI tooling (multi-agent systems, MCP servers, multi-LLM workflows) and third-party integrations, backed by CI-driven testing and production reliability work on Cloudflare Workers.",
       "descriptionTitle": "I'm Cristián, Full Stack Developer",
       "locationLabel": "Colombia · Remote · GMT-5",
       "contactMe": "Contact me",
@@ -42,7 +42,7 @@
     },
     "contactMe": {
       "containerId": "Contact me",
-      "eyebrow": "05 / Contact",
+      "eyebrow": "07 / Contact",
       "title": "Contact me",
       "description": "If you have any questions or want to know more about my work, don't hesitate to contact me. I'll be happy to help you.",
       "form": {
@@ -619,10 +619,10 @@
       ],
       "containerId": "Projects",
       "count": {
-        "description": "to date"
+        "description": "projects so far"
       },
-      "title": "List of projects",
-      "description": "In this section, each of my projects that have defined a crucial learning in the process and creation of each of them will be compiled.",
+      "title": "Projects",
+      "description": "What I've built, starting with the most recent: a personal-finance app and MCP servers for AI agents, back to the platforms where I learned the craft. Each one links to its code, live site or documentation when they're public.",
       "viewDocs": "Read the documentation",
       "projectLabel": "Project"
     },
@@ -630,7 +630,7 @@
       "containerId": "Technologies",
       "eyebrow": "03 / Stack",
       "count": {
-        "description": "to date"
+        "description": "technologies so far"
       },
       "categories": {
         "frontend": "Frontend development",
@@ -644,14 +644,14 @@
         "observability": "Observability",
         "architecture": "Architecture & Process"
       },
-      "title": "List of technologies",
-      "description": "In this section, the technologies that I have used in my career and of which I have a degree of proficiency for each of them will be compiled."
+      "title": "Technologies",
+      "description": "Languages, frameworks and tools I've used in production and personal projects, grouped by area."
     },
     "experience": {
       "containerId": "Experience",
       "eyebrow": "04 / Career",
       "title": "Work experience",
-      "description": "Over 2 years shipping production platforms end-to-end across TypeScript/React/Next.js, Node.js, Python/Django and Laravel — with a focus on third-party integrations, multi-LLM workflows and CI-driven testing.",
+      "description": "2+ years shipping production platforms end-to-end across TypeScript/React/Next.js, React Native, Node.js/Express, Python/Django and Laravel — with a focus on third-party integrations, AI tooling and CI-driven testing.",
       "currentLabel": "Present",
       "experienceList": [
         {
@@ -664,10 +664,11 @@
           "description": "Greenfield platform delivery and platform reliability work for client products — covering React/Next.js + Node.js, Python/Django, Laravel admin tooling, AI-driven workflows and CI-grade testing infrastructure.",
           "tasksList": [
             "Shipped 4+ greenfield client platforms end-to-end in TypeScript / React / Next.js and Node.js.",
+            "Extended the internal transparency dashboard into a cross-platform React Native mobile app, sharing TypeScript domain logic between web and mobile.",
             "Re-implemented a non-profit client's donation landing page and resolved critical payment regressions in production.",
             "Optimized Cloudflare Workers chat reliability — reducing lookup time from >10s down to ~0.5ms via Cloudflare KV.",
             "Built CI/CD pipeline with Cypress + Percy, Argo CD preview environments and GitHub Actions checks.",
-            "Developed AI-driven n8n workflows integrating Front for automatic ticket classification and routing.",
+            "Built an internal AI gateway over OpenAI, Gemini and Claude, and an AI support pipeline on Front + n8n that classifies tickets, asks users clarifying questions and routes them.",
             "Built Agno multi-agent systems including a PM agent and a Prompt Builder agent.",
             "Created Laravel admin tooling and handled SEO-safe site migrations."
           ],
@@ -675,6 +676,7 @@
             { "name": "TypeScript", "backgroundColor": "#3178C6", "textColor": "#FFFFFF" },
             { "name": "React", "backgroundColor": "#61DAFB", "textColor": "#000000" },
             { "name": "Next.js", "backgroundColor": "#000000", "textColor": "#FFFFFF" },
+            { "name": "React Native", "backgroundColor": "#61DAFB", "textColor": "#000000" },
             { "name": "Node.js", "backgroundColor": "#68A063", "textColor": "#FFFFFF" },
             { "name": "Django", "backgroundColor": "#0C4B33", "textColor": "#FFFFFF" },
             { "name": "Laravel", "backgroundColor": "#FF2D20", "textColor": "#FFFFFF" },
