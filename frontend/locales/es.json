@@ -76,11 +76,9 @@
           },
           "backgroundUrl": "/images/luca/cover.png",
           "screenshots": [
-            "/images/luca/inicio.webp",
-            "/images/luca/movimientos.webp",
+            "/images/luca/alertas.webp",
             "/images/luca/cuentale.webp",
-            "/images/luca/por-revisar.webp",
-            "/images/luca/estadisticas.webp"
+            "/images/luca/revisar-estadisticas.webp"
           ],
           "projectNotes": [
             "Pipeline de alertas: Cada alerta sigue el mismo camino (recibir → bandeja → leer → quitar duplicados → emparejar → guardar o revisar). Hay lectores exactos para 12 formatos reales de alertas (Nequi, Davivienda, Nu, Lulo Bank, AV Villas, RappiCard, Transfiya), escritos solo a partir de muestras reales anonimizadas, más 9 lectores de extractos bancarios. Los formatos que Luca aún no conoce se interpretan como un borrador que el usuario confirma, y una redacción se aprende cuando recibe la misma respuesta dos veces.",

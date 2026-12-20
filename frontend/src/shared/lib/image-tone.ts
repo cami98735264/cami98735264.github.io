@@ -107,3 +107,45 @@ export async function detectBackdropTone(
   if (b === null) return null;
   return b < threshold ? "light" : "dark";
 }
+
+/**
+ * When an image has a solid, opaque border (e.g. a full-bleed cover on a
+ * flat brand colour), return that colour so a letterboxed `object-fit:
+ * contain` frame can extend the image seamlessly instead of showing bands.
+ * Returns `rgb(r, g, b)`, or `null` for transparent / busy / CORS-tainted edges.
+ */
+export function detectSolidEdgeColor(src: string): Promise<string | null> {
+  return new Promise((resolve) => {
+    if (typeof window === "undefined" || !src) return resolve(null);
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      try {
+        const size = 32;
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        if (!ctx) return resolve(null);
+        ctx.drawImage(img, 0, 0, size, size);
+        const { data } = ctx.getImageData(0, 0, size, size);
+        const px: number[][] = [];
+        const at = (x: number, y: number) => {
+          const i = (y * size + x) * 4;
+          px.push([data[i], data[i + 1], data[i + 2], data[i + 3]]);
+        };
+        for (let x = 0; x < size; x++) { at(x, 0); at(x, size - 1); }
+        for (let y = 1; y < size - 1; y++) { at(0, y); at(size - 1, y); }
+        if (px.some((p) => p[3] < 250)) return resolve(null);
+        const mean = [0, 1, 2].map((c) => px.reduce((s, p) => s + p[c], 0) / px.length);
+        const maxDev = Math.max(...px.map((p) => Math.max(...[0, 1, 2].map((c) => Math.abs(p[c] - mean[c])))));
+        if (maxDev > 12) return resolve(null);
+        resolve(`rgb(${mean.map((v) => Math.round(v)).join(", ")})`);
+      } catch {
+        resolve(null);
+      }
+    };
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}

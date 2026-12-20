@@ -205,17 +205,26 @@ if (new Set(repos).size === 1) {
 </style>
 
 <script>
-  import { detectBackdropTone } from "@lib/image-tone";
+  import { detectBackdropTone, detectSolidEdgeColor } from "@lib/image-tone";
 
   const media = document.querySelector<HTMLElement>("[data-ph-media]");
   const img = document.querySelector<HTMLImageElement>("[data-ph-media-img]");
   if (media && img?.src) {
-    detectBackdropTone(img.src).then((tone) => {
-      if (!tone) return;
-      media.dataset.tone = tone;
-      if (tone === "light") {
-        media.style.setProperty("--ph-media-bg", "var(--color-paper)");
+    // A cover with a flat, opaque border extends into the frame; anything
+    // else gets a light or dark backdrop by brightness.
+    detectSolidEdgeColor(img.src).then((edge) => {
+      if (edge) {
+        media.dataset.tone = "edge";
+        media.style.setProperty("--ph-media-bg", edge);
+        return;
       }
+      return detectBackdropTone(img.src).then((tone) => {
+        if (!tone) return;
+        media.dataset.tone = tone;
+        if (tone === "light") {
+          media.style.setProperty("--ph-media-bg", "var(--color-paper)");
+        }
+      });
     });
   }
 </script>

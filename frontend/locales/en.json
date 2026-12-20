@@ -76,11 +76,9 @@
           },
           "backgroundUrl": "/images/luca/cover.png",
           "screenshots": [
-            "/images/luca/inicio.webp",
-            "/images/luca/movimientos.webp",
+            "/images/luca/alertas.webp",
             "/images/luca/cuentale.webp",
-            "/images/luca/por-revisar.webp",
-            "/images/luca/estadisticas.webp"
+            "/images/luca/revisar-estadisticas.webp"
           ],
           "projectNotes": [
             "Alert pipeline: Every alert goes through the same path (receive → inbox → parse → de-duplicate → pair → save or review). Exact parsers cover 12 real alert formats (Nequi, Davivienda, Nu, Lulo Bank, AV Villas, RappiCard, Transfiya), written only from real anonymized samples, plus 9 bank-statement readers. Formats Luca doesn't know yet are inferred into a draft the user confirms, and a wording is learned after the same answer twice.",
