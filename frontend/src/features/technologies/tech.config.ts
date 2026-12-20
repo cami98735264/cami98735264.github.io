@@ -49,9 +49,10 @@ export const techCategories: readonly TechCategory[] = [
       "svelte",
       "nextjs",
       "astro",
-      { name: "React Native", icon: "devicon:reactnative" },
+      // Labels match the uppercase devicon entries of icon-mode groups.
+      { name: "REACT NATIVE", icon: "devicon:reactnative" },
       // Expo's mark is black — keep tonal/white.
-      { name: "Expo", icon: "simple-icons:expo" },
+      { name: "EXPO", icon: "simple-icons:expo" },
     ],
   },
   {
@@ -66,8 +67,8 @@ export const techCategories: readonly TechCategory[] = [
       "python",
       "laravel",
       "php",
-      { name: "Hono", icon: "simple-icons:hono", color: "#E36002" },
-      { name: "Pydantic", icon: "simple-icons:pydantic", color: "#E92063" },
+      { name: "HONO", icon: "simple-icons:hono", color: "#E36002" },
+      { name: "PYDANTIC", icon: "simple-icons:pydantic", color: "#E92063" },
     ],
   },
   {
@@ -80,8 +81,8 @@ export const techCategories: readonly TechCategory[] = [
       "mongodb",
       "oracle",
       "sqlite",
-      { name: "Cloudflare D1", icon: "simple-icons:cloudflare", color: "#F38020" },
-      { name: "Drizzle ORM", icon: "simple-icons:drizzle", color: "#C5F74F" },
+      { name: "CLOUDFLARE D1", icon: "simple-icons:cloudflare", color: "#F38020" },
+      { name: "DRIZZLE ORM", icon: "simple-icons:drizzle", color: "#C5F74F" },
     ],
   },
   {
