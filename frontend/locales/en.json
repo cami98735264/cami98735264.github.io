@@ -146,23 +146,28 @@
         },
         {
           "id": 14,
-          "title": "Taekwondo Detection Platform",
-          "description": "Research platform combining a Django/Python backend with a TypeScript/React frontend for AI-assisted Taekwondo movement detection. Institutional research seminar work paired with a published academic poster — demonstrating end-to-end ownership across ML, backend and frontend.",
+          "title": "Warriors TKD — Taekwondo Academy Platform",
+          "description": "Management platform for a Taekwondo academy with AI-assisted technique evaluation: athlete, parent and admin dashboards, programs and enrollments, attendance, belt evaluations, CSV reports, and a kick evaluation flow where a recorded video is scored with MediaPipe pose detection and kept in each athlete's history. React/TypeScript frontend on Cloudflare (public repo) backed by a Django API (private repo). It grew out of my capstone research, presented as an academic poster at the institutional research seminar.",
           "githubUrl": {
             "frontend": "https://github.com/cami98735264/tkd-detection-platform-frontend"
           },
           "backgroundUrl": "https://opengraph.githubassets.com/1/cami98735264/tkd-detection-platform-frontend",
           "screenshots": [],
           "projectNotes": [
-            "Vision-Model Integration: The platform feeds annotated training-session footage into a detection pipeline that flags key movement patterns, exposing the results through a React dashboard for coach review.",
-            "Academic Output: The work was presented as a research poster at the institutional seminar — a tangible artifact bridging applied AI engineering with formal academic validation.",
-            "Cross-Stack Architecture: Django + DRF on the backend cleanly separates the inference layer from the TypeScript frontend, letting either side iterate without breaking the API contract."
+            "One origin for the whole app: The Cloudflare edge reverse-proxies the API, WebSocket and media to the Django backend, so the httpOnly JWT cookies stay first-party and aren't stripped by Safari ITP, Brave Shields or Chrome's third-party-cookie phase-out.",
+            "Pose detection in the browser: The MediaPipe pose model and its WASM runtime are self-hosted at a pinned version, so the strict content-security policy needs no third-party origins, and heavy modules (MediaPipe, calendar, PDF export) stay out of the initial bundle.",
+            "Access control that can't drift: Every dashboard route takes its allowed roles from a single permissions matrix, and tests assert that every route is guarded and that navigation only links each role to pages it may open.",
+            "Tested in two runtimes: Vitest runs component tests in jsdom and the edge code inside workerd; CI runs lint, formatting, type checks and coverage with a 40% floor (line coverage went from 11.7% to 47% during the quality-improvement cycle).",
+            "Academic output: The capstone work was presented as a research poster at the institutional seminar."
           ],
           "technologies": [
             { "name": "TypeScript", "backgroundColor": "#3178C6", "textColor": "#FFFFFF" },
             { "name": "React", "backgroundColor": "#61DAFB", "textColor": "#000000" },
             { "name": "Django", "backgroundColor": "#0C4B33", "textColor": "#FFFFFF" },
-            { "name": "Python", "backgroundColor": "#3776AB", "textColor": "#FFFFFF" }
+            { "name": "Python", "backgroundColor": "#3776AB", "textColor": "#FFFFFF" },
+            { "name": "Cloudflare Workers", "backgroundColor": "#F38020", "textColor": "#FFFFFF" },
+            { "name": "MediaPipe", "backgroundColor": "#0097A7", "textColor": "#FFFFFF" },
+            { "name": "Vitest", "backgroundColor": "#6E9F18", "textColor": "#FFFFFF" }
           ]
         },
         {
@@ -209,7 +214,6 @@
           "id": 1,
           "title": "Vehicle License Plate Detection and Monitoring Platform V2 (Improved and migrated to SvelteJS)",
           "description": "Platform and detection software that uses the YoloV8 artificial intelligence algorithm for license plate recognition. Implementation of functionalities to study and map behavior patterns based on the location of license plate records within the web platform using the SvelteJS framework",
-          "onlineUrl": "https://rescep.com.co",
           "backgroundUrl": "https://iili.io/3fjWjPR.png",
           "screenshots": [
             "https://iili.io/3fO1bAF.png",
@@ -543,10 +547,10 @@
         {
           "id": 11,
           "title": "Portfolio V3",
-          "description": "Development and third design of my personal portfolio using Astro to showcase my projects and technologies.",
-          "onlineUrl": "https://crodriguez.com.co",
+          "description": "Development and third design of my personal portfolio using Astro to showcase my projects and technologies. It now lives on GitHub Pages as the site you're reading, rebuilt in Astro 6 with every piece of content in bilingual JSON files.",
+          "onlineUrl": "https://cami98735264.github.io",
           "githubUrl": {
-            "frontend": "https://github.com/cami98735264/portfolio-v3"
+            "frontend": "https://github.com/cami98735264/cami98735264.github.io"
           },
           "screenshots": [
             "https://iili.io/3fOqaHP.png",

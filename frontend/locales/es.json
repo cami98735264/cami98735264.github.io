@@ -146,23 +146,28 @@
         },
         {
           "id": 14,
-          "title": "Plataforma de Detección de Taekwondo",
-          "description": "Plataforma de investigación que combina un backend en Django/Python con un frontend en TypeScript/React para la detección asistida por IA de movimientos de Taekwondo. Trabajo del semillero institucional acompañado de un póster académico publicado — evidenciando responsabilidad de extremo a extremo entre ML, backend y frontend.",
+          "title": "Warriors TKD — Plataforma para academia de Taekwondo",
+          "description": "Plataforma de gestión para una academia de Taekwondo con evaluación técnica asistida por IA: paneles para deportistas, acudientes y administradores, programas e inscripciones, asistencia, evaluaciones de cinturón, reportes en CSV y un flujo de evaluación de patadas en el que un video grabado se califica con detección de pose de MediaPipe y queda en el historial de cada deportista. Frontend en React/TypeScript sobre Cloudflare (repositorio público) respaldado por una API en Django (repositorio privado). Nació de mi trabajo de grado, presentado como póster académico en el semillero institucional.",
           "githubUrl": {
             "frontend": "https://github.com/cami98735264/tkd-detection-platform-frontend"
           },
           "backgroundUrl": "https://opengraph.githubassets.com/1/cami98735264/tkd-detection-platform-frontend",
           "screenshots": [],
           "projectNotes": [
-            "Integración del modelo de visión: La plataforma alimenta video anotado de sesiones de entrenamiento a un pipeline de detección que marca patrones clave de movimiento, exponiéndolos al entrenador a través de un dashboard en React.",
-            "Producto académico: El trabajo fue presentado como póster de investigación en el semillero institucional — un artefacto tangible que une la ingeniería aplicada de IA con la validación académica formal.",
-            "Arquitectura multi-stack: Django + DRF en el backend separa limpiamente la capa de inferencia del frontend en TypeScript, permitiendo que cada lado itere sin romper el contrato de la API."
+            "Un solo origen para toda la app: El edge de Cloudflare hace de proxy inverso hacia la API, el WebSocket y los archivos del backend en Django, así las cookies JWT httpOnly siguen siendo de primera parte y no las bloquean Safari ITP, Brave Shields ni el retiro de cookies de terceros de Chrome.",
+            "Detección de pose en el navegador: El modelo de pose de MediaPipe y su runtime WASM se sirven desde el propio sitio con una versión fija, así la política de seguridad de contenido no necesita orígenes de terceros, y los módulos pesados (MediaPipe, calendario, exportación a PDF) quedan fuera del paquete inicial.",
+            "Control de acceso que no se desalinea: Cada ruta del panel toma sus roles permitidos de una única matriz de permisos, y las pruebas verifican que todas las rutas estén protegidas y que la navegación solo enlace a cada rol con las páginas que puede abrir.",
+            "Probado en dos entornos: Vitest corre pruebas de componentes en jsdom y el código del edge dentro de workerd; el CI ejecuta lint, formato, verificación de tipos y cobertura con un mínimo del 40 % (la cobertura de líneas pasó del 11,7 % al 47 % durante el ciclo de mejora de calidad).",
+            "Producto académico: El trabajo de grado se presentó como póster de investigación en el semillero institucional."
           ],
           "technologies": [
             { "name": "TypeScript", "backgroundColor": "#3178C6", "textColor": "#FFFFFF" },
             { "name": "React", "backgroundColor": "#61DAFB", "textColor": "#000000" },
             { "name": "Django", "backgroundColor": "#0C4B33", "textColor": "#FFFFFF" },
-            { "name": "Python", "backgroundColor": "#3776AB", "textColor": "#FFFFFF" }
+            { "name": "Python", "backgroundColor": "#3776AB", "textColor": "#FFFFFF" },
+            { "name": "Cloudflare Workers", "backgroundColor": "#F38020", "textColor": "#FFFFFF" },
+            { "name": "MediaPipe", "backgroundColor": "#0097A7", "textColor": "#FFFFFF" },
+            { "name": "Vitest", "backgroundColor": "#6E9F18", "textColor": "#FFFFFF" }
           ]
         },
         {
@@ -208,7 +213,6 @@
         {
           "id": 1,
           "title": "Plataforma de seguimiento y monitoreo de placas vehículares detectadas V2 (Mejorada y migrada a SvelteJS)",
-          "onlineUrl": "https://rescep.com.co",
           "backgroundUrl": "https://iili.io/3fjWjPR.png",
           "screenshots": [
             "https://iili.io/3fO1bAF.png",
@@ -538,11 +542,11 @@
         {
           "id": 11,
           "title": "Portafolio V3",
-          "description": "Desarrollo y tercer diseño de mi portafolio personal utilizando Astro para mostrar mis proyectos y tecnologías.",
+          "description": "Desarrollo y tercer diseño de mi portafolio personal utilizando Astro para mostrar mis proyectos y tecnologías. Hoy vive en GitHub Pages como el sitio que estás leyendo, reconstruido en Astro 6 con todo el contenido en archivos JSON bilingües.",
           "backgroundUrl": "https://iili.io/3fOqaHP.png",
-          "onlineUrl": "https://crodriguez.com.co",
+          "onlineUrl": "https://cami98735264.github.io",
           "githubUrl": {
-            "frontend": "https://github.com/cami98735264/portfolio-v3"
+            "frontend": "https://github.com/cami98735264/cami98735264.github.io"
           },
           "screenshots": [
             "https://iili.io/3fOqaHP.png",
