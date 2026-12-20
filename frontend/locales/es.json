@@ -241,7 +241,7 @@
           ],
           "description": "Plataforma y software de detección de placas que utiliza el algoritmo de inteligencia artificial YoloV8 para el reconocimiento de matrículas. Implementación de funcionalidades para estudiar y mapear patrones de comportamiento basados en la ubicación de los registros de matrículas dentro de la plataforma web utilizando el framework SvelteJS",
           "projectNotes": [
-            "Integración avanzada de IA: La migración a SvelteJS mejoró significativamente los indicadores de rendimiento con una reducción del 40% en los tiempos de carga en comparación con la versión original. El algoritmo YoloV8 logra más del 95% de precisión en la detección de placas bajo diversas condiciones de iluminación y ángulos.",
+            "Integración avanzada de IA: La migración a SvelteJS reconstruyó el frontend de la plataforma sobre un stack más moderno.",
             "Análisis de patrones de comportamiento: La plataforma incorpora herramientas sofisticadas de visualización de datos que transforman los registros de placas en inteligencia procesable. Los usuarios pueden identificar patrones de tráfico, visitantes recurrentes y comportamientos anómalos de vehículos a través de mapas de calor intuitivos y vistas de línea de tiempo.",
             "Arquitectura escalable: La arquitectura del sistema rediseñada permite el procesamiento distribuido de flujos de video, lo que habilita la supervisión en tiempo real en múltiples ubicaciones simultáneamente sin degradación del rendimiento. El esquema de la base de datos MySQL fue optimizado para consultas rápidas de datos históricos de placas."
           ],
@@ -258,9 +258,9 @@
           "description": "Desarrollo de software de reconocimiento de matrículas utilizando el algoritmo de inteligencia artificial YoloV8.",
           "backgroundUrl": "https://iili.io/3fjWjPR.png",
           "projectNotes": [
-            "Entrenamiento de modelo personalizado: El modelo YoloV8 fue ajustado finamente con un conjunto de datos de más de 10,000 placas colombianas, teniendo en cuenta variaciones regionales y deterioro. Este entrenamiento especializado resultó en un aumento del 30% en las tasas de reconocimiento en comparación con modelos genéricos.",
-            "Procesamiento en tiempo real: El software procesa flujos de video a 20-30 cuadros por segundo en hardware estándar, con un muestreo inteligente de cuadros para equilibrar precisión y rendimiento. Un sistema de almacenamiento en búfer garantiza que no se pierdan placas durante picos de procesamiento.",
-            "Mejora en el reconocimiento de caracteres: Algoritmos avanzados de postprocesamiento corrigen errores comunes de OCR específicos de las fuentes de placas, mejorando la precisión del reconocimiento de caracteres del 85% al 98%. El sistema puede distinguir entre caracteres similares (por ejemplo, 8/B, 0/O) con alta confianza."
+            "Entrenamiento de modelo personalizado: El modelo YoloV8 fue ajustado finamente con un conjunto de datos de placas colombianas, teniendo en cuenta variaciones regionales y deterioro.",
+            "Procesamiento en tiempo real: El software procesa flujos de video con un muestreo inteligente de cuadros para equilibrar precisión y rendimiento. Un sistema de almacenamiento en búfer garantiza que no se pierdan placas durante picos de procesamiento.",
+            "Mejora en el reconocimiento de caracteres: Algoritmos avanzados de postprocesamiento corrigen errores comunes de OCR específicos de las fuentes de placas. El sistema puede distinguir entre caracteres similares (por ejemplo, 8/B, 0/O) con alta confianza."
           ],
           "screenshots": [
             "https://iili.io/33gNYcN.png",
@@ -501,7 +501,7 @@
             "frontend": "https://github.com/cami98735264/portfolio-website"
           },
           "projectNotes": [
-            "Enfoque en el rendimiento: La primera iteración del portafolio priorizó la velocidad de carga y la accesibilidad, logrando una puntuación perfecta de 100 en rendimiento según Lighthouse. La generación estática con Astro eliminó la sobrecarga de JavaScript en tiempo de ejecución mientras mantenía componentes interactivos.",
+            "Enfoque en el rendimiento: La primera iteración del portafolio priorizó la velocidad de carga y la accesibilidad. La generación estática con Astro eliminó la sobrecarga de JavaScript en tiempo de ejecución mientras mantenía componentes interactivos.",
             "Desarrollo de estrategia de contenido: Esta versión estableció la arquitectura de contenido inicial que evolucionaría en iteraciones posteriores. El sistema de categorización de proyectos introducido aquí demostró ser efectivo y se amplió en versiones subsiguientes."
           ],
           "technologies": [
@@ -769,7 +769,7 @@
           "startDate": "Enero 2025",
           "endDate": "Julio 2026",
           "courses": [
-            "Proyecto de grado: plataforma de detección asistida por IA de movimientos de Taekwondo (Django + React + YOLOv8) — semillero institucional, póster académico publicado",
+            "Proyecto de grado: plataforma de detección asistida por IA de movimientos de Taekwondo (Django + React + detección de pose con MediaPipe) — semillero institucional, póster académico publicado",
             "Diseño de bases de datos (modelado relacional, normalización)",
             "Análisis y diseño de sistemas de información",
             "Investigación de operaciones — aplicada en el proyecto del servidor MCP del Método Simplex"

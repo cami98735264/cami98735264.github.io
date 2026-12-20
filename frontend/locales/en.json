@@ -241,7 +241,7 @@
             "https://iili.io/3fOEhR1.png"
           ],
           "projectNotes": [
-            "Advanced AI Integration: The migration to SvelteJS significantly improved performance metrics with a 40% reduction in loading times compared to the original version. The YoloV8 algorithm achieves over 95% accuracy in license plate detection under various lighting and angle conditions.",
+            "Advanced AI Integration: The migration to SvelteJS rebuilt the platform's frontend on a newer stack.",
             "Behavioral Pattern Analysis: The platform incorporates sophisticated data visualization tools that transform raw license plate records into actionable intelligence. Users can identify traffic patterns, recurring visitors, and anomalous vehicle behavior through intuitive heatmaps and timeline views.",
             "Scalable Architecture: The redesigned system architecture allows for distributed processing of video feeds, enabling real-time monitoring across multiple locations simultaneously without performance degradation. The MySQL database schema was optimized for rapid querying of historical plate data."
           ],
@@ -258,9 +258,9 @@
           "description": "Development of license plate recognition software using the YoloV8 artificial intelligence algorithm.",
           "backgroundUrl": "https://iili.io/3fjWjPR.png",
           "projectNotes": [
-            "Custom Model Training: The YoloV8 model was fine-tuned with a dataset of over 10,000 Colombian license plates, considering regional variations and deterioration. This specialized training resulted in a 30% increase in recognition rates compared to generic models.",
-            "Real-time Processing: The software processes video feeds at 20-30 frames per second on standard hardware, with intelligent frame sampling to balance accuracy and performance. A buffering system ensures that no plates are missed during processing spikes.",
-            "Character Recognition Enhancement: Advanced post-processing algorithms correct common OCR errors specific to license plate fonts, improving character recognition accuracy from 85% to 98%. The system can distinguish between similar characters (e.g., 8/B, 0/O) with high confidence."
+            "Custom Model Training: The YoloV8 model was fine-tuned with a dataset of Colombian license plates, considering regional variations and deterioration.",
+            "Real-time Processing: The software processes video feeds with intelligent frame sampling to balance accuracy and performance. A buffering system ensures that no plates are missed during processing spikes.",
+            "Character Recognition Enhancement: Advanced post-processing algorithms correct common OCR errors specific to license plate fonts. The system can distinguish between similar characters (e.g., 8/B, 0/O) with high confidence."
           ],
           "screenshots": [
             "https://iili.io/33gNYcN.png",
@@ -494,7 +494,7 @@
             "frontend": "https://github.com/cami98735264/portfolio-website"
           },
           "projectNotes": [
-            "Performance-First Approach: The first portfolio iteration prioritized loading speed and accessibility, achieving a perfect 100 Lighthouse performance score. Static generation with Astro eliminated runtime JavaScript overhead while maintaining interactive components.",
+            "Performance-First Approach: The first portfolio iteration prioritized loading speed and accessibility. Static generation with Astro eliminated runtime JavaScript overhead while maintaining interactive components.",
             "Content Strategy Development: This version established the initial content architecture that would evolve through later iterations. The project categorization system introduced here proved effective and was expanded in subsequent versions."
           ],
           "screenshots": [
@@ -772,7 +772,7 @@
           "startDate": "January 2025",
           "endDate": "July 2026",
           "courses": [
-            "Capstone: AI-assisted Taekwondo movement detection platform (Django + React + YOLOv8) — institutional seminar, published academic poster",
+            "Capstone: AI-assisted Taekwondo movement detection platform (Django + React + MediaPipe pose detection) — institutional seminar, published academic poster",
             "Database design (relational modeling, normalization)",
             "Systems analysis and design of information systems",
             "Operations research — applied in the Simplex Method MCP Server project"
