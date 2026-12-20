@@ -63,6 +63,8 @@ frontend/
 │   └── en.json               #   English
 ├── public/                   # copied verbatim to the site root
 │   ├── favicon.svg
+│   ├── og-default.png        # default Open Graph image (1200×630)
+│   ├── images/<project>/     # local project covers/screenshots (e.g. images/luca/)
 │   └── fonts/                # self-hosted Inter (woff2 + ttf)
 ├── src/
 │   ├── pages/                # file-based routes (see "Routing" below)
@@ -136,23 +138,25 @@ an empty section. Translations are memoised per locale, so each file is parsed o
 
 ### Adding or editing a project
 
-Append an entry to `sections.projects.list` in **both** locale files, keeping the `id`
+Add an entry to `sections.projects.list` in **both** locale files, keeping the `id`
 identical across the two — the detail routes are generated from the ids in `es.json`
 (`src/features/projects/static-paths.ts`), so a project present only in `en.json` gets no
-page at all.
+page at all. The list renders in array order (newest/strongest first); ids only name the
+URL (`/projects/<id>/`), so never renumber them — give a new project the next free id.
 
 ```jsonc
 {
-  "id": 17,
+  "id": 19,
   "title": "Project name",
   "description": "Shown on the card and at the top of the detail page.",
   "onlineUrl": "https://example.com",              // optional
+  "docsUrl": "https://github.com/.../docs-repo",    // optional: public documentation link
   "githubUrl": {                                   // optional; both keys optional
-    "frontend": "https://github.com/...",
+    "frontend": "https://github.com/...",          // one repo only → labelled "View on GitHub"
     "backend":  "https://github.com/..."
   },
-  "backgroundUrl": "https://.../cover.png",        // required, must be a valid URL
-  "screenshots": ["https://.../1.png"],
+  "backgroundUrl": "/images/<project>/cover.png",  // required: URL or a public/ path
+  "screenshots": ["/images/<project>/1.webp"],
   "projectNotes": ["A bullet point about the work."],
   "technologies": [
     { "name": "TypeScript", "backgroundColor": "#3178C6", "textColor": "#FFFFFF" }
@@ -160,7 +164,11 @@ page at all.
 }
 ```
 
-Every URL field is validated as a URL, and `screenshots`, `projectNotes` and
+Link fields are validated as URLs; image fields accept a URL or a root path served from
+`public/` (the site is deployed at the domain root). Covers are shown at 16:10 on cards
+and 21:9 in the desktop detail header, so keep a cover's content inside both crops (a
+1200×630 image with ~100 px side margins works); screenshots are 16:10 tiles.
+Never link a private repository. `screenshots`, `projectNotes` and
 `technologies` are required arrays (they may be empty). The same pattern applies to the
 `experience`, `education`, `languages` and `technologies` sections — check the schema for
 the exact shape before adding fields.
@@ -250,6 +258,11 @@ sitemap and canonical URLs — change it there if the domain changes.
 - The site is **dark-only** (`color-scheme: dark`); there is no theme toggle.
 - Contact details, social links and the author name live in `src/shared/config/site.ts`,
   not in the locale files.
-- Project cover images and screenshots are **remote URLs** referenced from the locale
-  files, not local assets — a dead link shows as a broken image and blocks the card's
-  image-tone detection.
+- Most project images are **remote URLs** (older ones on iili.io, GitHub OpenGraph cards
+  for repos); newer ones live in `public/images/`. A dead link shows as a broken image and
+  blocks the card's image-tone detection, so check links (`curl -sL -o /dev/null -w
+  "%{http_code}"`) when editing content.
+- Section eyebrows (`"01 / Selected work"` …) use the navbar's numbering (projects 01 …
+  languages 05, generated from the link order in `site.ts`), with the hero as 00 and
+  contact as 06. Keep them in sync when sections move.
+- Experience, summary and skills mirror the owner's CV; change them together.
