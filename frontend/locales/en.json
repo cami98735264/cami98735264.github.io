@@ -178,34 +178,22 @@
             "https://iili.io/3fOEVUB.png",
             "https://iili.io/3fOEXHP.png",
             "https://iili.io/3fOEhR1.png"
-          ],          
+          ],
           "projectNotes": [
             "Advanced AI Integration: The migration to SvelteJS significantly improved performance metrics with a 40% reduction in loading times compared to the original version. The YoloV8 algorithm achieves over 95% accuracy in license plate detection under various lighting and angle conditions.",
             "Behavioral Pattern Analysis: The platform incorporates sophisticated data visualization tools that transform raw license plate records into actionable intelligence. Users can identify traffic patterns, recurring visitors, and anomalous vehicle behavior through intuitive heatmaps and timeline views.",
             "Scalable Architecture: The redesigned system architecture allows for distributed processing of video feeds, enabling real-time monitoring across multiple locations simultaneously without performance degradation. The MySQL database schema was optimized for rapid querying of historical plate data."
-          ],          
+          ],
           "technologies": [
             {
-            "eyebrow": "03 / Stack",
+              "eyebrow": "03 / Stack",
               "name": "SvelteJS",
               "backgroundColor": "#FF3E00",
               "textColor": "#FFFFFF"
             },
-            {
-              "name": "NodeJS",
-              "backgroundColor": "#68A063",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "MySQL",
-              "backgroundColor": "#F29111",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "JavaScript",
-              "backgroundColor": "#F0DB4F",
-              "textColor": "#000000"
-            }
+            { "name": "NodeJS", "backgroundColor": "#68A063", "textColor": "#FFFFFF" },
+            { "name": "MySQL", "backgroundColor": "#F29111", "textColor": "#FFFFFF" },
+            { "name": "JavaScript", "backgroundColor": "#F0DB4F", "textColor": "#000000" }
           ]
         },
         {
@@ -229,36 +217,12 @@
             "https://iili.io/33gNWP4.jpg"
           ],
           "technologies": [
-            {
-              "name": "Python",
-              "backgroundColor": "#3776AB",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "OpenCV",
-              "backgroundColor": "#5C3EE8",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "YoloV8",
-              "backgroundColor": "#000000",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "TensorFlow",
-              "backgroundColor": "#FF6F00",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "MySQL",
-              "backgroundColor": "#F29111",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "Flask",
-              "backgroundColor": "#000000",
-              "textColor": "#FFFFFF"
-            }
+            { "name": "Python", "backgroundColor": "#3776AB", "textColor": "#FFFFFF" },
+            { "name": "OpenCV", "backgroundColor": "#5C3EE8", "textColor": "#FFFFFF" },
+            { "name": "YoloV8", "backgroundColor": "#000000", "textColor": "#FFFFFF" },
+            { "name": "TensorFlow", "backgroundColor": "#FF6F00", "textColor": "#FFFFFF" },
+            { "name": "MySQL", "backgroundColor": "#F29111", "textColor": "#FFFFFF" },
+            { "name": "Flask", "backgroundColor": "#000000", "textColor": "#FFFFFF" }
           ]
         },
         {
@@ -296,26 +260,10 @@
             "https://iili.io/33rKM8J.png"
           ],
           "technologies": [
-            {
-              "name": "ExpressJS",
-              "backgroundColor": "#000000",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "NodeJS",
-              "backgroundColor": "#68A063",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "MySQL",
-              "backgroundColor": "#F29111",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "JavaScript",
-              "backgroundColor": "#F0DB4F",
-              "textColor": "#000000"
-            }
+            { "name": "ExpressJS", "backgroundColor": "#000000", "textColor": "#FFFFFF" },
+            { "name": "NodeJS", "backgroundColor": "#68A063", "textColor": "#FFFFFF" },
+            { "name": "MySQL", "backgroundColor": "#F29111", "textColor": "#FFFFFF" },
+            { "name": "JavaScript", "backgroundColor": "#F0DB4F", "textColor": "#000000" }
           ]
         },
         {
@@ -328,33 +276,15 @@
             "Customizable Avatar System: The interpreter avatar can be customized for gender, age, and appearance to create a more comfortable and personalized experience for users. Different signing speeds are available to accommodate both beginners and fluent signers.",
             "Educational Mode: Beyond translation, the system includes an educational component that explains sign choices and provides alternative signs for certain concepts. This feature helps users learn sign language while using the translation tool."
           ],
-          "screenshots": ["https://iili.io/33rxcOu.gif"],
+          "screenshots": [
+            "https://iili.io/33rxcOu.gif"
+          ],
           "technologies": [
-            {
-              "name": "ExpressJS",
-              "backgroundColor": "#000000",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "NodeJS",
-              "backgroundColor": "#68A063",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "MySQL",
-              "backgroundColor": "#F29111",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "JavaScript",
-              "backgroundColor": "#F0DB4F",
-              "textColor": "#000000"
-            },
-            {
-              "name": "NextJS",
-              "backgroundColor": "#000000",
-              "textColor": "#FFFFFF"
-            }
+            { "name": "ExpressJS", "backgroundColor": "#000000", "textColor": "#FFFFFF" },
+            { "name": "NodeJS", "backgroundColor": "#68A063", "textColor": "#FFFFFF" },
+            { "name": "MySQL", "backgroundColor": "#F29111", "textColor": "#FFFFFF" },
+            { "name": "JavaScript", "backgroundColor": "#F0DB4F", "textColor": "#000000" },
+            { "name": "NextJS", "backgroundColor": "#000000", "textColor": "#FFFFFF" }
           ]
         },
         {
@@ -390,31 +320,11 @@
             "https://iili.io/33gpYQa.png"
           ],
           "technologies": [
-            {
-              "name": "ExpressJS",
-              "backgroundColor": "#000000",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "NodeJS",
-              "backgroundColor": "#68A063",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "MySQL",
-              "backgroundColor": "#F29111",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "JavaScript",
-              "backgroundColor": "#F0DB4F",
-              "textColor": "#000000"
-            },
-            {
-              "name": "ReactJS",
-              "backgroundColor": "#61DAFB",
-              "textColor": "#000000"
-            }
+            { "name": "ExpressJS", "backgroundColor": "#000000", "textColor": "#FFFFFF" },
+            { "name": "NodeJS", "backgroundColor": "#68A063", "textColor": "#FFFFFF" },
+            { "name": "MySQL", "backgroundColor": "#F29111", "textColor": "#FFFFFF" },
+            { "name": "JavaScript", "backgroundColor": "#F0DB4F", "textColor": "#000000" },
+            { "name": "ReactJS", "backgroundColor": "#61DAFB", "textColor": "#000000" }
           ]
         },
         {
@@ -445,31 +355,11 @@
             "https://iili.io/33rnzes.png"
           ],
           "technologies": [
-            {
-              "name": "ExpressJS",
-              "backgroundColor": "#000000",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "NodeJS",
-              "backgroundColor": "#68A063",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "MySQL",
-              "backgroundColor": "#F29111",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "JavaScript",
-              "backgroundColor": "#F0DB4F",
-              "textColor": "#000000"
-            },
-            {
-              "name": "ReactJS",
-              "backgroundColor": "#61DAFB",
-              "textColor": "#000000"
-            }
+            { "name": "ExpressJS", "backgroundColor": "#000000", "textColor": "#FFFFFF" },
+            { "name": "NodeJS", "backgroundColor": "#68A063", "textColor": "#FFFFFF" },
+            { "name": "MySQL", "backgroundColor": "#F29111", "textColor": "#FFFFFF" },
+            { "name": "JavaScript", "backgroundColor": "#F0DB4F", "textColor": "#000000" },
+            { "name": "ReactJS", "backgroundColor": "#61DAFB", "textColor": "#000000" }
           ]
         },
         {
@@ -484,7 +374,6 @@
           "projectNotes": [
             "Multi-factor Security Architecture: The email authentication system implements time-sensitive tokens with server-side verification, making it resistant to common authentication attacks. Failed authentication attempts trigger progressive security measures."
           ],
-          
           "screenshots": [
             "https://iili.io/33rdx5l.png",
             "https://iili.io/33rdoJ4.png",
@@ -498,31 +387,11 @@
             "https://iili.io/33rdY0b.png"
           ],
           "technologies": [
-            {
-              "name": "ExpressJS",
-              "backgroundColor": "#000000",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "NodeJS",
-              "backgroundColor": "#68A063",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "MySQL",
-              "backgroundColor": "#F29111",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "JavaScript",
-              "backgroundColor": "#F0DB4F",
-              "textColor": "#000000"
-            },
-            {
-              "name": "ReactJS",
-              "backgroundColor": "#61DAFB",
-              "textColor": "#000000"
-            }
+            { "name": "ExpressJS", "backgroundColor": "#000000", "textColor": "#FFFFFF" },
+            { "name": "NodeJS", "backgroundColor": "#68A063", "textColor": "#FFFFFF" },
+            { "name": "MySQL", "backgroundColor": "#F29111", "textColor": "#FFFFFF" },
+            { "name": "JavaScript", "backgroundColor": "#F0DB4F", "textColor": "#000000" },
+            { "name": "ReactJS", "backgroundColor": "#61DAFB", "textColor": "#000000" }
           ]
         },
         {
@@ -553,26 +422,10 @@
             "https://iili.io/33gZmlI.jpg"
           ],
           "technologies": [
-            {
-              "name": "ExpressJS",
-              "backgroundColor": "#000000",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "NodeJS",
-              "backgroundColor": "#68A063",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "MySQL",
-              "backgroundColor": "#F29111",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "JavaScript",
-              "backgroundColor": "#F0DB4F",
-              "textColor": "#000000"
-            }
+            { "name": "ExpressJS", "backgroundColor": "#000000", "textColor": "#FFFFFF" },
+            { "name": "NodeJS", "backgroundColor": "#68A063", "textColor": "#FFFFFF" },
+            { "name": "MySQL", "backgroundColor": "#F29111", "textColor": "#FFFFFF" },
+            { "name": "JavaScript", "backgroundColor": "#F0DB4F", "textColor": "#000000" }
           ]
         },
         {
@@ -596,16 +449,8 @@
             "https://iili.io/3fNkswl.png"
           ],
           "technologies": [
-            {
-              "name": "Astro",
-              "backgroundColor": "#000000",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "JavaScript",
-              "backgroundColor": "#F0DB4F",
-              "textColor": "#000000"
-            }
+            { "name": "Astro", "backgroundColor": "#000000", "textColor": "#FFFFFF" },
+            { "name": "JavaScript", "backgroundColor": "#F0DB4F", "textColor": "#000000" }
           ]
         },
         {
@@ -622,7 +467,7 @@
             "https://iili.io/3fNDBfa.png",
             "https://iili.io/3fNDxJR.png",
             "https://iili.io/3fNDzRp.png"
-          ],          
+          ],
           "projectNotes": [
             "Multilingual Support: This version introduced a comprehensive internationalization system supporting multiple languages with URL-based language switching. Content translations were managed through structured JSON files for easy maintenance.",
             "Enhanced Project Showcasing: The project display system was redesigned to highlight technical details and visual elements more effectively. Interactive components allowed visitors to explore projects in greater depth without leaving the page."
@@ -632,16 +477,8 @@
             "frontend": "https://github.com/cami98735264/portfolio-website/tree/new_design"
           },
           "technologies": [
-            {
-              "name": "Astro",
-              "backgroundColor": "#000000",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "JavaScript",
-              "backgroundColor": "#F0DB4F",
-              "textColor": "#000000"
-            }
+            { "name": "Astro", "backgroundColor": "#000000", "textColor": "#FFFFFF" },
+            { "name": "JavaScript", "backgroundColor": "#F0DB4F", "textColor": "#000000" }
           ]
         },
         {
@@ -667,24 +504,17 @@
             "https://iili.io/3fOqwJI.png",
             "https://iili.io/3fOqNRt.png",
             "https://iili.io/3fOqOOX.png"
-          ],          
+          ],
           "backgroundUrl": "https://iili.io/3fOqaHP.png",
           "projectNotes": [
             "Optimized Content Delivery: The latest portfolio version implements advanced lazy-loading and progressive enhancement techniques, resulting in near-instantaneous perceived loading times despite richer content. Critical paths were identified and prioritized."
           ],
           "technologies": [
-            {
-              "name": "Astro",
-              "backgroundColor": "#000000",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "JavaScript",
-              "backgroundColor": "#F0DB4F",
-              "textColor": "#000000"
-            }
+            { "name": "Astro", "backgroundColor": "#000000", "textColor": "#FFFFFF" },
+            { "name": "JavaScript", "backgroundColor": "#F0DB4F", "textColor": "#000000" }
           ]
-        }, {
+        },
+        {
           "id": 12,
           "title": "TicTacToe Statistics Game",
           "description": "An Statistics TicTacToe game developed in SvelteJS, where players can play against each other, each move is only valid If the player answers a question correctly. The game is designed to be played in a group, where each player has to answer a question correctly to make their move.",
@@ -709,7 +539,7 @@
             "https://iili.io/3GCZA5g.png",
             "https://iili.io/3GCZRea.png",
             "https://iili.io/3GCZ5mJ.png"
-          ],          
+          ],
           "backgroundUrl": "https://iili.io/3GCQmx4.png",
           "projectNotes": [
             "Custom Design in Settings: The game allows players to customize the design of the overall UI, including the background, colors, and even the TicTacToe board. It also comes with engaging sound effects, background music and animations to enhance the gaming experience.",
@@ -718,24 +548,10 @@
             "Enhanced Project Structure and Type Safety: The project was built and coded ensuring a clean and organized structure, with a focus on type safety and best practices. The use of TypeScript allowed for better code quality and maintainability, making it easier to add new features and fix bugs in the future."
           ],
           "technologies": [
-            {
-              "name": "SvelteJS",
-              "backgroundColor": "#FF3E00",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "JavaScript",
-              "backgroundColor": "#F0DB4F",
-              "textColor": "#000000"
-            },
-            {
-              "name": "TypeScript",
-              "backgroundColor": "#007ACC",
-              "textColor": "#FFFFFF"
-            }
+            { "name": "SvelteJS", "backgroundColor": "#FF3E00", "textColor": "#FFFFFF" },
+            { "name": "JavaScript", "backgroundColor": "#F0DB4F", "textColor": "#000000" },
+            { "name": "TypeScript", "backgroundColor": "#007ACC", "textColor": "#FFFFFF" }
           ]
-
-
         }
       ],
       "containerId": "Projects",
@@ -819,31 +635,11 @@
             "Implementation of dynamic tournament bracket diagrams to visualize phases and match results."
           ],
           "technologiesList": [
-            {
-              "name": "ExpressJS",
-              "backgroundColor": "#404D59",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "NodeJS",
-              "backgroundColor": "#68A063",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "MySQL",
-              "backgroundColor": "#F29111",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "JavaScript",
-              "backgroundColor": "#F7DF1E",
-              "textColor": "#000000"
-            },
-            {
-              "name": "ReactJS",
-              "backgroundColor": "#61DAFB",
-              "textColor": "#000000"
-            }
+            { "name": "ExpressJS", "backgroundColor": "#404D59", "textColor": "#FFFFFF" },
+            { "name": "NodeJS", "backgroundColor": "#68A063", "textColor": "#FFFFFF" },
+            { "name": "MySQL", "backgroundColor": "#F29111", "textColor": "#FFFFFF" },
+            { "name": "JavaScript", "backgroundColor": "#F7DF1E", "textColor": "#000000" },
+            { "name": "ReactJS", "backgroundColor": "#61DAFB", "textColor": "#000000" }
           ]
         },
         {
@@ -858,41 +654,13 @@
             "Implementation of functionalities to study and map behavior patterns based on the location of license plate records within the web platform, hosted as static files using ExpressJS."
           ],
           "technologiesList": [
-            {
-              "name": "YoloV8",
-              "backgroundColor": "#222222",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "Python",
-              "backgroundColor": "#3776AB",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "OpenCV",
-              "backgroundColor": "#5C3EE8",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "TensorFlow",
-              "backgroundColor": "#FF6F00",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "MySQL",
-              "backgroundColor": "#F29111",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "Flask",
-              "backgroundColor": "#000000",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "Ultralytics",
-              "backgroundColor": "#2C2C2C",
-              "textColor": "#FFFFFF"
-            }
+            { "name": "YoloV8", "backgroundColor": "#222222", "textColor": "#FFFFFF" },
+            { "name": "Python", "backgroundColor": "#3776AB", "textColor": "#FFFFFF" },
+            { "name": "OpenCV", "backgroundColor": "#5C3EE8", "textColor": "#FFFFFF" },
+            { "name": "TensorFlow", "backgroundColor": "#FF6F00", "textColor": "#FFFFFF" },
+            { "name": "MySQL", "backgroundColor": "#F29111", "textColor": "#FFFFFF" },
+            { "name": "Flask", "backgroundColor": "#000000", "textColor": "#FFFFFF" },
+            { "name": "Ultralytics", "backgroundColor": "#2C2C2C", "textColor": "#FFFFFF" }
           ]
         },
         {
@@ -902,38 +670,20 @@
           "startDate": "July 2023",
           "endDate": "December 2023",
           "description": "Platform for Colombian Sign Language interpretation using artificial intelligence with GPT-4 and the OpenAI API.",
-          "screenshots": ["https://iili.io/33rxcOu.gif"],
+          "screenshots": [
+            "https://iili.io/33rxcOu.gif"
+          ],
           "tasksList": [
             "Development of an API in ExpressJS to interpret Colombian Sign Language based on AI using GPT-4 and the OpenAI API.",
             "Implementation of a system to translate natural language text into Colombian Sign Language, displayed by an interpreter on a green screen within a web platform built in NextJS.",
             "Development and optimization of algorithms for natural language processing and sign recognition to ensure accurate and fluent translation."
           ],
           "technologiesList": [
-            {
-              "name": "ExpressJS",
-              "backgroundColor": "#404D59",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "NodeJS",
-              "backgroundColor": "#68A063",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "MySQL",
-              "backgroundColor": "#F29111",
-              "textColor": "#FFFFFF"
-            },
-            {
-              "name": "JavaScript",
-              "backgroundColor": "#F7DF1E",
-              "textColor": "#000000"
-            },
-            {
-              "name": "NextJS",
-              "backgroundColor": "#000000",
-              "textColor": "#FFFFFF"
-            }
+            { "name": "ExpressJS", "backgroundColor": "#404D59", "textColor": "#FFFFFF" },
+            { "name": "NodeJS", "backgroundColor": "#68A063", "textColor": "#FFFFFF" },
+            { "name": "MySQL", "backgroundColor": "#F29111", "textColor": "#FFFFFF" },
+            { "name": "JavaScript", "backgroundColor": "#F7DF1E", "textColor": "#000000" },
+            { "name": "NextJS", "backgroundColor": "#000000", "textColor": "#FFFFFF" }
           ]
         }
       ]
