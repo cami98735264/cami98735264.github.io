@@ -8,16 +8,21 @@ interface Props {
   project: Project & {
     viewGithub: string;
     viewOnline: string;
+    viewDocs: string;
+    projectLabel: string;
   };
 }
 
 const { project } = Astro.props;
-const { viewGithub, viewOnline, githubUrl, onlineUrl, technologies } = project;
+const { viewGithub, viewOnline, viewDocs, projectLabel, githubUrl, onlineUrl, docsUrl, technologies } =
+  project;
 
 type RepoLink = { href: string; label: string };
 const repoLinks: RepoLink[] = [];
-if (githubUrl?.frontend && githubUrl?.backend && githubUrl.frontend === githubUrl.backend) {
-  repoLinks.push({ href: githubUrl.frontend, label: `${viewGithub}` });
+const repos = [githubUrl?.frontend, githubUrl?.backend].filter(Boolean);
+if (new Set(repos).size === 1) {
+  // A single public repo (or the same repo for both sides): no "(frontend)" suffix.
+  repoLinks.push({ href: repos[0] as string, label: viewGithub });
 } else {
   if (githubUrl?.frontend) repoLinks.push({ href: githubUrl.frontend, label: `${viewGithub} (frontend)` });
   if (githubUrl?.backend) repoLinks.push({ href: githubUrl.backend, label: `${viewGithub} (backend)` });
@@ -38,7 +43,7 @@ if (githubUrl?.frontend && githubUrl?.backend && githubUrl.frontend === githubUr
 
   <div class="ph__content">
     <div class="ph__meta eyebrow">
-      <span>Project</span>
+      <span>{projectLabel}</span>
       <span class="ph__meta-sep" aria-hidden="true">·</span>
       <span>#{project.id.toString().padStart(2, "0")}</span>
     </div>
@@ -60,6 +65,12 @@ if (githubUrl?.frontend && githubUrl?.backend && githubUrl.frontend === githubUr
         <a href={onlineUrl} target="_blank" rel="noopener noreferrer" class="ph__link">
           <img src={Globe} alt="" aria-hidden="true" />
           <span>{viewOnline}</span>
+        </a>
+      )}
+      {docsUrl && (
+        <a href={docsUrl} target="_blank" rel="noopener noreferrer" class="ph__link">
+          <img src={GithubIcon} alt="" aria-hidden="true" />
+          <span>{viewDocs}</span>
         </a>
       )}
       {repoLinks.map((link) => (

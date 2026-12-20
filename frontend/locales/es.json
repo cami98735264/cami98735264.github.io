@@ -66,6 +66,65 @@
       "showLess": "Leer menos",
       "list": [
         {
+          "id": 17,
+          "title": "Luca — App de finanzas personales para Colombia",
+          "description": "App de finanzas personales para Android que registra tu plata sola leyendo las alertas que los bancos y billeteras de Colombia ya te envían — por correo (Gmail, Outlook), SMS y notificaciones — y escuchándote cuando le cuentas un gasto en efectivo. Local-first: los datos de dinero se quedan en una base de datos cifrada en el celular y la nube solo guarda la cuenta y un respaldo cifrado de extremo a extremo. Es un producto propio de punta a punta (diseño, app, API y sitio); el código de la app es privado, mientras que la documentación del producto, el sistema de diseño y el registro de decisiones son públicos, y en el sitio web puedes probar el lector de Luca desde el navegador.",
+          "onlineUrl": "https://luca.web-projects.app",
+          "docsUrl": "https://github.com/cami98735264/luca-inventory",
+          "githubUrl": {
+            "frontend": "https://github.com/cami98735264/luca-landing-website"
+          },
+          "backgroundUrl": "/images/luca/cover.png",
+          "screenshots": [
+            "/images/luca/inicio.webp",
+            "/images/luca/movimientos.webp",
+            "/images/luca/cuentale.webp",
+            "/images/luca/por-revisar.webp",
+            "/images/luca/estadisticas.webp"
+          ],
+          "projectNotes": [
+            "Pipeline de alertas: Cada alerta sigue el mismo camino (recibir → bandeja → leer → quitar duplicados → emparejar → guardar o revisar). Hay lectores exactos para 12 formatos reales de alertas (Nequi, Davivienda, Nu, Lulo Bank, AV Villas, RappiCard, Transfiya), escritos solo a partir de muestras reales anonimizadas, más 9 lectores de extractos bancarios. Los formatos que Luca aún no conoce se interpretan como un borrador que el usuario confirma, y una redacción se aprende cuando recibe la misma respuesta dos veces.",
+            "La plata nunca cuenta dos veces: Una misma compra puede llegar por SMS, notificación y correo con horas de diferencia, así que los movimientos se comparan por la hora en que el banco dice que ocurrieron, no por cuándo llegó la alerta. Las transferencias entre cuentas propias se emparejan, y las transacciones rechazadas y los códigos de un solo uso se descartan antes de guardar nada.",
+            "Local-first y privada: App en Expo / React Native con una base de datos SQLite cifrada (SQLCipher + Drizzle) en el celular. El backend es una API en Hono sobre Cloudflare Workers con D1 y un Durable Object por usuario que guarda un registro de cambios cifrado de extremo a extremo (XChaCha20-Poly1305), así que el servidor nunca ve datos financieros. Las muestras que envían los usuarios pasan por un filtro de contenido con Workers AI.",
+            "Cuéntale a Luca: Un lector de español basado en reglas (sin IA, funciona sin internet) convierte una frase dicha o escrita, como \"pagué 12 mil de taxi en efectivo\", en un movimiento, usando el reconocimiento de voz de Android. Una IA opcional (un modelo en el celular o la clave propia del usuario) solo completa lo que el lector no pudo. El mismo lector corre en el navegador en la página /pruebalo del sitio.",
+            "Primero el diseño, con pruebas: Cada pantalla, token de diseño y decisión de arquitectura vive en el repositorio público luca-inventory (registro de decisiones 0001–0022, principios de UX, auditorías) antes de programarse. La app es un monorepo pnpm con paquetes por capas (core, lectores, casos de uso, base de datos, adaptadores), suites de Vitest por paquete con pruebas del pipeline sobre muestras reales, CI que verifica que los tokens coincidan con la versión del diseño fijada, y versiones de prueba numeradas."
+          ],
+          "technologies": [
+            { "name": "TypeScript", "backgroundColor": "#3178C6", "textColor": "#FFFFFF" },
+            { "name": "React Native", "backgroundColor": "#61DAFB", "textColor": "#000000" },
+            { "name": "Expo", "backgroundColor": "#000020", "textColor": "#FFFFFF" },
+            { "name": "SQLite", "backgroundColor": "#003B57", "textColor": "#FFFFFF" },
+            { "name": "Cloudflare Workers", "backgroundColor": "#F38020", "textColor": "#FFFFFF" },
+            { "name": "Hono", "backgroundColor": "#E36002", "textColor": "#FFFFFF" },
+            { "name": "Vitest", "backgroundColor": "#6E9F18", "textColor": "#FFFFFF" }
+          ]
+        },
+        {
+          "id": 18,
+          "title": "Servidor MCP de Programación de Proyectos (CPM / PERT)",
+          "description": "Servidor MCP en Python que funciona como un motor de cálculo determinista para ejercicios de programación de proyectos. Un LLM lee el ejercicio (docx, xlsx, PDF, texto o imágenes) y llena un modelo fuertemente tipado; las herramientas del servidor calculan CPM, PERT, probabilidades de terminación, diagramas de Gantt y compresión (crashing), vuelven a validar cada número de forma independiente y escriben la solución en un libro de Excel con fórmulas vivas — el LLM nunca hace la aritmética.",
+          "githubUrl": {
+            "frontend": "https://github.com/cami98735264/Projects-Management-MCP"
+          },
+          "backgroundUrl": "https://opengraph.githubassets.com/1/cami98735264/Projects-Management-MCP",
+          "screenshots": [],
+          "projectNotes": [
+            "El LLM lee, el código calcula: 17 herramientas MCP (FastMCP) reciben un único modelo de Pydantic v2 que rechaza campos desconocidos, así que un nombre de campo mal traducido falla de forma explícita. Duraciones, holguras y costos usan fracciones exactas, de modo que \"¿esta actividad es crítica?\" nunca depende de decimales flotantes.",
+            "Validación independiente: Cada resultado se vuelve a calcular por una segunda vía, y cada libro generado se relee con otra librería (openpyxl) y se reevalúan todas sus fórmulas con el evaluador propio del servidor antes de publicarlo; un archivo inválido se guarda aparte como *.invalid.xlsx.",
+            "Sigue las convenciones del curso: Las redes de actividad en flecha (con actividades ficticias) se convierten a actividad en nodo, las probabilidades se reportan exactas y con la convención de la tabla Z impresa, y la hoja de Gantt muestra la barra temprana y la tardía de cada actividad.",
+            "Compresión (crashing): El equilibrio tiempo-costo de mínimo costo usa un corte mínimo de NetworkX para acortar todas las rutas críticas a la vez, y se verifica contra dos ejemplos resueltos del material del curso.",
+            "Probado de punta a punta: Una suite de pytest (casos unitarios, de integración, golden y sintéticos) más borradores de ejemplo y libros resueltos dentro del repositorio."
+          ],
+          "technologies": [
+            { "name": "Python", "backgroundColor": "#3776AB", "textColor": "#FFFFFF" },
+            { "name": "MCP", "backgroundColor": "#1F2937", "textColor": "#FFFFFF" },
+            { "name": "Pydantic", "backgroundColor": "#E92063", "textColor": "#FFFFFF" },
+            { "name": "Excel (xlsxwriter + openpyxl)", "backgroundColor": "#217346", "textColor": "#FFFFFF" },
+            { "name": "NetworkX", "backgroundColor": "#2C7FB8", "textColor": "#FFFFFF" },
+            { "name": "pytest", "backgroundColor": "#0A9EDC", "textColor": "#FFFFFF" }
+          ]
+        },
+        {
           "id": 13,
           "title": "Servidor MCP del Método Simplex",
           "description": "Servidor MCP (Model Context Protocol) en TypeScript que parsea problemas de programación lineal desde lenguaje natural y devuelve un archivo XLSX paso a paso con el tableau completo del simplex. Expone herramientas de solver y parser a cualquier cliente compatible con MCP (Claude Desktop, agentes de IDE) — demostrando fluidez actual en el stack de agentes de IA de 2026.",
@@ -554,7 +613,9 @@
         "description": "hasta la fecha"
       },
       "title": "Lista de proyectos",
-      "description": "En esta sección, se recopilarán cada uno de mis proyectos que me han definido un aprendizaje crucial en el proceso y creación de cada uno de ellos."
+      "description": "En esta sección, se recopilarán cada uno de mis proyectos que me han definido un aprendizaje crucial en el proceso y creación de cada uno de ellos.",
+      "viewDocs": "Ver la documentación",
+      "projectLabel": "Proyecto"
     },
     "technologies": {
       "containerId": "Tecnologías",

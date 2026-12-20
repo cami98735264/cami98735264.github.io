@@ -6,19 +6,24 @@ const technologySchema = z.object({
   textColor: z.string(),
 });
 
+/** Absolute URL, or a path served from `public/` (e.g. `/images/luca/cover.png`). */
+const imageSrc = z.union([z.url(), z.string().regex(/^\/[^/]/, "must be an absolute URL or a /path")]);
+
 const projectSchema = z.object({
   id: z.number(),
   title: z.string(),
   description: z.string(),
   onlineUrl: z.url().optional(),
+  /** Public documentation (design/system docs, decision log…), shown as its own link. */
+  docsUrl: z.url().optional(),
   githubUrl: z
     .object({
       frontend: z.url().optional(),
       backend: z.url().optional(),
     })
     .optional(),
-  backgroundUrl: z.url(),
-  screenshots: z.array(z.url()),
+  backgroundUrl: imageSrc,
+  screenshots: z.array(imageSrc),
   projectNotes: z.array(z.string()),
   technologies: z.array(technologySchema),
 });
@@ -112,6 +117,8 @@ export const translationsSchema = z.object({
       description: z.string(),
       viewGithub: z.string(),
       viewOnline: z.string(),
+      viewDocs: z.string().default("Read the documentation"),
+      projectLabel: z.string().default("Project"),
       projectsNotes: z.string(),
       viewProject: z.string(),
       showMore: z.string().default("Show more"),

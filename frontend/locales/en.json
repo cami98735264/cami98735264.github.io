@@ -66,6 +66,65 @@
       "showLess": "Read less",
       "list": [
         {
+          "id": 17,
+          "title": "Luca — Personal Finance App for Colombia",
+          "description": "Android personal-finance app that tracks money on its own by reading the transaction alerts Colombian banks and wallets already send — by email (Gmail, Outlook), SMS and push notification — and by listening when you tell it about a cash expense. Local-first: money data stays in an encrypted database on the phone, and the cloud only keeps accounts and an end-to-end encrypted backup. I own it end to end (design, app, API and site); the app code is private, while the product docs, design system and decision log are public, and the landing site lets you try Luca's reader in the browser.",
+          "onlineUrl": "https://luca.web-projects.app",
+          "docsUrl": "https://github.com/cami98735264/luca-inventory",
+          "githubUrl": {
+            "frontend": "https://github.com/cami98735264/luca-landing-website"
+          },
+          "backgroundUrl": "/images/luca/cover.png",
+          "screenshots": [
+            "/images/luca/inicio.webp",
+            "/images/luca/movimientos.webp",
+            "/images/luca/cuentale.webp",
+            "/images/luca/por-revisar.webp",
+            "/images/luca/estadisticas.webp"
+          ],
+          "projectNotes": [
+            "Alert pipeline: Every alert goes through the same path (receive → inbox → parse → de-duplicate → pair → save or review). Exact parsers cover 12 real alert formats (Nequi, Davivienda, Nu, Lulo Bank, AV Villas, RappiCard, Transfiya), written only from real anonymized samples, plus 9 bank-statement readers. Formats Luca doesn't know yet are inferred into a draft the user confirms, and a wording is learned after the same answer twice.",
+            "Money never counts twice: The same purchase can arrive as an SMS, a notification and an email hours apart, so movements are matched on the time the bank says it happened, not when the alert arrived. Transfers between the user's own accounts are paired, and declined transactions and one-time codes are filtered out before anything is stored.",
+            "Local-first and private: Expo / React Native app with an encrypted SQLite database (SQLCipher + Drizzle) on the phone. The backend is a Hono API on Cloudflare Workers with D1 and one Durable Object per user holding an end-to-end encrypted change log (XChaCha20-Poly1305), so the server never sees financial data. Sample uploads pass a Workers AI content filter.",
+            "Cuéntale a Luca: A rule-based Spanish reader (no AI, works offline) turns a spoken or typed sentence such as \"pagué 12 mil de taxi en efectivo\" into a movement, using Android speech recognition for voice. An optional AI (an on-device model or the user's own key) only fills what the reader couldn't. The same reader runs in the browser on the landing site's /pruebalo page.",
+            "Design first, tested: Every screen, design token and architecture decision lives in the public luca-inventory repo (decision log 0001–0022, UX principles, audits) before it is coded. The app is a pnpm monorepo with layered packages (core, parsers, use cases, database, adapters), Vitest suites per package with real-fixture pipeline tests, CI that checks the tokens match the pinned design revision, and versioned test releases."
+          ],
+          "technologies": [
+            { "name": "TypeScript", "backgroundColor": "#3178C6", "textColor": "#FFFFFF" },
+            { "name": "React Native", "backgroundColor": "#61DAFB", "textColor": "#000000" },
+            { "name": "Expo", "backgroundColor": "#000020", "textColor": "#FFFFFF" },
+            { "name": "SQLite", "backgroundColor": "#003B57", "textColor": "#FFFFFF" },
+            { "name": "Cloudflare Workers", "backgroundColor": "#F38020", "textColor": "#FFFFFF" },
+            { "name": "Hono", "backgroundColor": "#E36002", "textColor": "#FFFFFF" },
+            { "name": "Vitest", "backgroundColor": "#6E9F18", "textColor": "#FFFFFF" }
+          ]
+        },
+        {
+          "id": 18,
+          "title": "Project Scheduling MCP Server (CPM / PERT)",
+          "description": "Python MCP server that works as a deterministic calculation engine for project-scheduling exercises. An LLM reads the exercise (docx, xlsx, PDF, text or images) and fills a strongly typed model; the server's tools compute CPM, PERT, completion probabilities, Gantt charts and crashing, re-validate every number independently and write the solution to an Excel workbook with live formulas — the LLM never does the arithmetic.",
+          "githubUrl": {
+            "frontend": "https://github.com/cami98735264/Projects-Management-MCP"
+          },
+          "backgroundUrl": "https://opengraph.githubassets.com/1/cami98735264/Projects-Management-MCP",
+          "screenshots": [],
+          "projectNotes": [
+            "LLM reads, code calculates: 17 MCP tools (FastMCP) take one Pydantic v2 model that rejects unknown fields, so a mistranslated field name fails loudly. Durations, slack and costs use exact fractions, so \"is this activity critical?\" is never a floating-point question.",
+            "Independent validation: Every result is re-derived by a second route, and each generated workbook is read back with a different library (openpyxl) and every formula re-evaluated by the server's own evaluator before the file is published; an invalid file is kept apart as *.invalid.xlsx.",
+            "Follows the course's conventions: Activity-on-arrow networks (with dummy arrows) are converted to activity-on-node, probabilities are reported both exact and with the printed Z-table convention, and the Gantt sheet shows early and late bars per activity.",
+            "Crashing: The minimum-cost time-cost trade-off uses a NetworkX minimum cut to shorten every critical path at once, and is checked against two worked examples from the course material.",
+            "Tested end to end: A pytest suite (unit, integration, golden and synthetic cases) plus example drafts and solved workbooks in the repo."
+          ],
+          "technologies": [
+            { "name": "Python", "backgroundColor": "#3776AB", "textColor": "#FFFFFF" },
+            { "name": "MCP", "backgroundColor": "#1F2937", "textColor": "#FFFFFF" },
+            { "name": "Pydantic", "backgroundColor": "#E92063", "textColor": "#FFFFFF" },
+            { "name": "Excel (xlsxwriter + openpyxl)", "backgroundColor": "#217346", "textColor": "#FFFFFF" },
+            { "name": "NetworkX", "backgroundColor": "#2C7FB8", "textColor": "#FFFFFF" },
+            { "name": "pytest", "backgroundColor": "#0A9EDC", "textColor": "#FFFFFF" }
+          ]
+        },
+        {
           "id": 13,
           "title": "Simplex Method MCP Server",
           "description": "TypeScript MCP (Model Context Protocol) server that parses linear-programming problems from natural language input and returns a step-by-step XLSX file with the full simplex tableau. Exposes solver and parser tools to any MCP-compatible client (Claude Desktop, IDE agents) — signaling current AI-tooling fluency on the 2026 agent stack.",
@@ -559,7 +618,9 @@
         "description": "to date"
       },
       "title": "List of projects",
-      "description": "In this section, each of my projects that have defined a crucial learning in the process and creation of each of them will be compiled."
+      "description": "In this section, each of my projects that have defined a crucial learning in the process and creation of each of them will be compiled.",
+      "viewDocs": "Read the documentation",
+      "projectLabel": "Project"
     },
     "technologies": {
       "containerId": "Technologies",
